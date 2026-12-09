@@ -76,7 +76,7 @@ flowchart LR
 - Copy needs a secure context (HTTPS or localhost). The page shows a message if the browser blocks it.
 - "Ctrl+Plus" and "Ctrl+Minus" are spelled out so the search box can find them.
 - Checked on 2026-11-10: I compared each shortcut by hand-run page fetches against the official pages below. That is not automated and the pages can change.
-- Not deployed, so there is no live URL. The Vercel command line tool was not installed and I skipped it.
+- Live at https://keyboard-cheatsheet.vercel.app (static files on Vercel; `vercel.json` runs the tests as the build).
 - There is no build step. `npm run build` just runs the tests.
 
 ## Sources
