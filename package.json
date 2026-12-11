@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Searchable keyboard shortcuts for Windows 11, VS Code, Excel and Chrome",
   "scripts": {
+    "lint": "node scripts/check-syntax.mjs",
     "test": "node --test",
     "build": "npm test",
     "start": "python -m http.server 8000"
