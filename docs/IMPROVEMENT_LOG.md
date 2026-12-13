@@ -41,3 +41,17 @@ Component and flow diagrams are in `docs/diagrams/` (components.md, flows.md). T
 ### Status
 
 All branches are local. Nothing is pushed or merged. They wait for the owner's approval.
+
+## 2026-12-13 status
+
+The cycle 1 branches above are merged on main (merge commits efa49b0 click fix, ba5cf8e combobox fix, dc87a80 Node version claim). The "nothing is pushed or merged" status above is out of date.
+
+| Backlog item | Status |
+|---|---|
+| 1. No test covers app.js | Open. #5 was checked with a scripted Chromium run, not a committed test |
+| 2. Wording notes and footer caveat | Done: README lists the wording notes; the footer now says the shortcuts come from the official docs and points to the README notes, instead of "Data checked" |
+| 3. Repeated copy not announced again | Done in #5: the status region is cleared, then set 100 ms later. Not tested with a screen reader |
+| 4. Whole list rebuilt on every arrow key | Open, not recommended: not slow at 112 rows |
+| 5. CI permissions and action pins | Permissions done in #2 (`contents: read`). Actions are pinned to exact version tags (checkout v7.0.1, setup-node v7.2.0), not commit SHAs |
+
+README now says CI runs Node 24 and the tests also pass on Node 22 (it said Node 20 or newer, which nothing runs).
