@@ -36,14 +36,23 @@ function move(step) {
   $(`r${active}`).scrollIntoView({ block: "nearest" });
 }
 
+// Clear first, then set the text a moment later, so a screen reader announces the
+// message again when the same shortcut is copied twice (same text = no change otherwise).
+let announceTimer;
+function announce(text) {
+  clearTimeout(announceTimer);
+  status.textContent = "";
+  announceTimer = setTimeout(() => { status.textContent = text; }, 100);
+}
+
 async function copy() {
   const s = shown[active];
   if (!s) return;
   try {
     await navigator.clipboard.writeText(s.keys);
-    status.textContent = `Copied ${s.keys}`;
+    announce(`Copied ${s.keys}`);
   } catch {
-    status.textContent = "Copy not allowed by the browser";
+    announce("Copy not allowed by the browser");
   }
 }
 
