@@ -21,7 +21,7 @@ npm test
 npm start
 ```
 
-Then open http://localhost:8000. You need Node 20 or newer, and Python 3 to serve the files.
+Then open http://localhost:8000. You need Node (CI runs Node 24; the tests also pass on Node 22) and Python 3 to serve the files.
 
 ## What it does
 
