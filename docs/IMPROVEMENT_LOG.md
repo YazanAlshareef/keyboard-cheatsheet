@@ -54,4 +54,4 @@ The cycle 1 branches above are merged on main (merge commits efa49b0 click fix, 
 | 4. Whole list rebuilt on every arrow key | Open, not recommended: not slow at 112 rows |
 | 5. CI permissions and action pins | Permissions done in #2 (`contents: read`). Actions are pinned to exact version tags (checkout v7.0.1, setup-node v7.2.0), not commit SHAs |
 
-README now says CI runs Node 24 and the tests also pass on Node 22 (it said Node 20 or newer, which nothing runs).
+README now says CI runs Node 24 and the tests also pass on Node 22. It said Node 20 or newer; CI has since moved to Node 24 (#2). Since #4, CI also runs `npm run lint` (`node --check` on every tracked JS file), so the baseline line "No linter" is out of date.
