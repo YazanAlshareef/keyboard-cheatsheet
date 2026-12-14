@@ -11,7 +11,7 @@
 - `search.js`: two small functions. `filterShortcuts` splits the query into words, maps "windows" to "win" and "control" to "ctrl", and keeps shortcuts containing every word. `shouldFocusSearch` decides if a keypress should jump to search. They live apart from `app.js` so the tests can run them without a browser.
 - `shortcuts.json`: all the data. `sources` maps each app to its docs page, and `shortcuts` is a list of `{app, keys, action}`.
 - `test/shortcuts.test.mjs`: seven tests on Node's built-in runner. They check the sources, that each entry has the three fields as non-empty strings, that no app and keys pair repeats, that no AI product name shows up, and how search, the aliases and the `/` rule behave.
-- `test/app.test.mjs`: ten tests that import the real `app.js` with a small fake `document`, `fetch` and clipboard. They cover typing, the arrow keys, Enter and click to copy, the delayed announcement, a refused clipboard, the app filter, the `/` key and a failed load. No browser involved.
+- `test/app.test.mjs`: eleven tests that import the real `app.js` with a small fake `document`, `fetch` and clipboard. They cover typing, the arrow keys, Enter and click to copy, the delayed announcement, a refused clipboard, the app filter, the `/` key and a failed load. No browser involved.
 - `.github/workflows/ci.yml`: runs `npm test` on GitHub for each push and pull request. No secrets.
 - `docs/`: the screenshots used in the README.
 - `package.json`: the scripts `test`, `build` (which only runs the tests) and `start` (Python's static server). No dependencies.

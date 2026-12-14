@@ -38,7 +38,7 @@ function el(id = "") {
 }
 
 let n = 0;
-async function loadPage({ ok = true, clipboard = async () => {} } = {}) {
+async function loadPage({ ok = true, clipboard = async () => {}, coarse = false } = {}) {
   const ids = {};
   for (const id of ["q", "list", "filters", "count", "status", "theme"]) ids[id] = el(id);
   const copied = [];
@@ -55,7 +55,7 @@ async function loadPage({ ok = true, clipboard = async () => {} } = {}) {
     document,
     navigator: { clipboard: { writeText: async (t) => { await clipboard(t); copied.push(t); } } },
     localStorage: { getItem: () => null, setItem() {} },
-    matchMedia: () => ({ matches: false }),
+    matchMedia: (query) => ({ matches: coarse && query === "(pointer: coarse)" }),
     fetch: async () => ({ ok, status: ok ? 200 : 404, json: async () => data }),
   };
   for (const [k, v] of Object.entries(globals)) {
@@ -144,6 +144,15 @@ test("clicking a row selects and copies it", async () => {
   assert.deepEqual(p.copied, [data.shortcuts[2].keys]);
   assert.equal(selected(p), 2);
   assert.equal(p.q.focused, true, "focus returns to the search box so the arrow keys keep working");
+});
+
+test("on a touch screen a click does not refocus the search box (no on-screen keyboard)", async () => {
+  const p = await loadPage({ coarse: true });
+  p.q.focused = false;
+  p.list.children[1].fire("click");
+  await wait(20);
+  assert.deepEqual(p.copied, [data.shortcuts[1].keys]);
+  assert.equal(p.q.focused, false);
 });
 
 test("a refused clipboard write is announced, not thrown", async () => {

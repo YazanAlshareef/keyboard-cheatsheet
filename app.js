@@ -20,13 +20,19 @@ function render() {
     tag.className = "app";
     tag.textContent = s.app;
     li.append(text, keys, tag);
-    li.addEventListener("click", () => { active = i; render(); copy(); q.focus(); });
+    li.addEventListener("click", () => { active = i; render(); copy(); refocusSearch(); });
     return li;
   }));
   count.textContent = `${shown.length} shortcut${shown.length === 1 ? "" : "s"}`;
   q.setAttribute("aria-expanded", String(shown.length > 0));
   if (shown.length) q.setAttribute("aria-activedescendant", `r${active}`);
   else q.removeAttribute("aria-activedescendant");
+}
+
+// A click moves focus off the search box, which stops the arrow keys. Put it back, except on
+// touch screens, where it would pop up the on-screen keyboard.
+function refocusSearch() {
+  if (!matchMedia("(pointer: coarse)").matches) q.focus();
 }
 
 function move(step) {
