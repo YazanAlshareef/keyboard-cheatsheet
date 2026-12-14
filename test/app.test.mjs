@@ -193,3 +193,24 @@ test("a failed load shows a message that says to serve over HTTP", async () => {
   assert.match(p.count.textContent, /HTTP/);
   assert.equal(p.list.children.length, 0);
 });
+
+test("each key is drawn as its own keycap, with the + signs between", async () => {
+  const p = await loadPage();
+  p.q.value = "win shift s";
+  p.q.fire("input");
+  const row = p.list.children[0];
+  const keys = row.children[1];
+  assert.equal(keys.className, "keys");
+  assert.equal(keys.children.map((c) => c.textContent).join(""), "Win+Shift+S");
+  assert.deepEqual(keys.children.filter((c) => c.className === "plus").length, 2);
+  assert.equal(row.getAttribute("data-app"), "Windows 11");
+});
+
+test("a copied row is marked for a moment, then cleared", async () => {
+  const p = await loadPage();
+  p.q.fire("keydown", { key: "Enter" });
+  await wait(20);
+  assert.equal(p.list.children[0].className, "copied");
+  await wait(1000);
+  assert.equal(p.list.children[0].className, "");
+});

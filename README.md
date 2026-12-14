@@ -29,6 +29,7 @@ Then open http://localhost:8000. You need Node (CI runs Node 24; the tests also 
 - One filter button per app.
 - `/` focuses search (not when you hold Ctrl, Alt or Meta, so it leaves Ctrl+/ alone). Up and Down move through results, Enter copies the shortcut.
 - Light and dark theme. It follows the system, the button overrides it, and the choice stays in your browser only.
+- Each key is drawn as its own keycap, each app has its own colour, and a copied row flashes briefly (not with reduced motion on).
 - Visible focus outline, responsive layout, no tracking, no cookies, no outside requests.
 - All data is in `shortcuts.json`. No shortcuts for any AI tool are in it.
 

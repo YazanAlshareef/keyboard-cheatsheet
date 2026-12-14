@@ -10,9 +10,16 @@
 </head>
 <body>
   <header>
-    <h1>Keyboard Cheatsheet</h1>
+    <div class="brand">
+      <h1>Keyboard Cheatsheet</h1>
+      <p class="tagline">Find a shortcut without leaving the keyboard.</p>
+    </div>
     <button id="theme" type="button" aria-label="Switch theme">Theme</button>
   </header>
+  <div class="demo" aria-hidden="true">
+    <kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd class="press">P</kbd>
+    <em>opens the VS Code command palette</em>
+  </div>
   <main>
     <label for="q">Search shortcuts <span class="hint">(press <kbd>/</kbd> to focus)</span></label>
     <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false"
