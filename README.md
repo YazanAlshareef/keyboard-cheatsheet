@@ -44,6 +44,7 @@ flowchart LR
   L -->|Enter or click| C[clipboard]
   T[test/shortcuts.test.mjs] --> J
   T --> S
+  P[test/app.test.mjs] -->|fake DOM| A
 ```
 
 ## What broke and how I fixed it
@@ -61,7 +62,7 @@ flowchart LR
 
 ## Checks I ran
 
-- `npm test`: 7 tests pass locally (JSON shape, no duplicates, no AI names, search, aliases, the `/` rule).
+- `npm test`: 18 tests pass locally. Seven cover the data and `search.js` (JSON shape, no duplicates, no AI names, search, aliases, the `/` rule). Eleven run the real `app.js` against a small fake DOM (typing, arrow keys and wrap-around, Enter and click copy, the screen-reader announcement, a refused clipboard, app filters, `/`, a failed load). That is not a real browser or screen reader.
 - `.github/workflows/ci.yml` runs the same `npm test` on every push. I have not seen that run yet, so treat the Actions result as the proof.
 - Contrast: I computed WCAG ratios from the CSS colours with a small script. Body, muted and accent text are all above 4.5:1 in both themes. Input and button borders were too faint (1.6:1), so I made them darker; they are now above 4:1.
 - Looked at the page in Chrome in light and dark. For the phone width I loaded the page in a 375px frame and found no horizontal scroll. I did not test on a real phone.
