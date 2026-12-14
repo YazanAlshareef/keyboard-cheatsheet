@@ -123,25 +123,33 @@ test("Enter copies the selected keys and announces after a short delay", async (
   p.q.fire("keydown", { key: "ArrowDown" });
   const ev = p.q.fire("keydown", { key: "Enter" });
   assert.equal(ev.prevented, true);
-  await wait(30);
+  await wait(20);
   assert.deepEqual(p.copied, [data.shortcuts[1].keys]);
-  assert.equal(p.status.textContent, "", "cleared first so a repeat is announced again");
-  await wait(150);
+  assert.equal(p.status.textContent, "");
+  await wait(250);
+  assert.equal(p.status.textContent, `Copied ${data.shortcuts[1].keys}`);
+  // Same shortcut again: the text is cleared first, so a screen reader hears it again.
+  p.q.fire("keydown", { key: "Enter" });
+  await wait(20);
+  assert.equal(p.status.textContent, "", "cleared before the repeat announcement");
+  await wait(250);
   assert.equal(p.status.textContent, `Copied ${data.shortcuts[1].keys}`);
 });
 
 test("clicking a row selects and copies it", async () => {
   const p = await loadPage();
+  p.q.focused = false;
   p.list.children[2].fire("click");
-  await wait(30);
+  await wait(20);
   assert.deepEqual(p.copied, [data.shortcuts[2].keys]);
   assert.equal(selected(p), 2);
+  assert.equal(p.q.focused, true, "focus returns to the search box so the arrow keys keep working");
 });
 
 test("a refused clipboard write is announced, not thrown", async () => {
   const p = await loadPage({ clipboard: async () => { throw new Error("denied"); } });
   p.q.fire("keydown", { key: "Enter" });
-  await wait(200);
+  await wait(250);
   assert.equal(p.status.textContent, "Copy not allowed by the browser");
 });
 
