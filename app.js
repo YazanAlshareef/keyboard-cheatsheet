@@ -12,8 +12,20 @@ function render() {
     li.id = `r${i}`;
     li.setAttribute("role", "option");
     li.setAttribute("aria-selected", String(i === active));
-    const keys = document.createElement("kbd");
-    keys.textContent = s.keys;
+    li.setAttribute("data-app", s.app);
+    const keys = document.createElement("span");
+    keys.className = "keys";
+    s.keys.split("+").forEach((k, n) => {
+      if (n) {
+        const plus = document.createElement("span");
+        plus.className = "plus";
+        plus.textContent = "+";
+        keys.append(plus);
+      }
+      const cap = document.createElement("kbd");
+      cap.textContent = k;
+      keys.append(cap);
+    });
     const text = document.createElement("span");
     text.textContent = s.action;
     const tag = document.createElement("span");
@@ -51,12 +63,23 @@ function announce(text) {
   announceTimer = setTimeout(() => { status.textContent = text; }, 100);
 }
 
+// Brief highlight on the row that was copied. Skipped quietly if the row is gone.
+let copiedTimer;
+function flashCopied() {
+  const row = $(`r${active}`);
+  if (!row) return;
+  row.className = "copied";
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(() => { if (row.className === "copied") row.className = ""; }, 900);
+}
+
 async function copy() {
   const s = shown[active];
   if (!s) return;
   try {
     await navigator.clipboard.writeText(s.keys);
     announce(`Copied ${s.keys}`);
+    flashCopied();
   } catch {
     announce("Copy not allowed by the browser");
   }
@@ -67,6 +90,7 @@ function buildFilters(apps) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = name;
+    b.setAttribute("data-app", name);
     b.setAttribute("aria-pressed", String(name === app));
     b.addEventListener("click", () => {
       app = name;
