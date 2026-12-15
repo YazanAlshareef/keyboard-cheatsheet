@@ -38,14 +38,17 @@ function el(id = "") {
 }
 
 let n = 0;
-async function loadPage({ ok = true, clipboard = async () => {}, coarse = false } = {}) {
+async function loadPage({ ok = true, clipboard = async () => {}, coarse = false, legacy = false, noClipboard = false } = {}) {
   const ids = {};
   for (const id of ["q", "list", "filters", "count", "status", "theme"]) ids[id] = el(id);
   const copied = [];
+  const legacyCalls = [];
   const docHandlers = el();
   const document = {
     getElementById: (id) => ids[id] ?? ids.list.children.find((c) => c.id === id),
-    createElement: () => el(),
+    createElement: () => { const n = el(); n.remove = () => {}; return n; },
+    body: el(),
+    execCommand: (cmd) => { legacyCalls.push(cmd); return legacy; },
     documentElement: el(),
     activeElement: { tagName: "BODY" },
     addEventListener: docHandlers.addEventListener,
@@ -53,7 +56,7 @@ async function loadPage({ ok = true, clipboard = async () => {}, coarse = false 
   };
   const globals = {
     document,
-    navigator: { clipboard: { writeText: async (t) => { await clipboard(t); copied.push(t); } } },
+    navigator: noClipboard ? {} : { clipboard: { writeText: async (t) => { await clipboard(t); copied.push(t); } } },
     localStorage: { getItem: () => null, setItem() {} },
     matchMedia: (query) => ({ matches: coarse && query === "(pointer: coarse)" }),
     fetch: async () => ({ ok, status: ok ? 200 : 404, json: async () => data }),
@@ -62,7 +65,7 @@ async function loadPage({ ok = true, clipboard = async () => {}, coarse = false 
     Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true });
   }
   await import(`../app.js?run=${++n}`);
-  return { ...ids, document, copied };
+  return { ...ids, document, copied, legacyCalls };
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -157,6 +160,21 @@ test("on a touch screen a click does not refocus the search box (no on-screen ke
 
 test("a refused clipboard write is announced, not thrown", async () => {
   const p = await loadPage({ clipboard: async () => { throw new Error("denied"); } });
+  p.q.fire("keydown", { key: "Enter" });
+  await wait(250);
+  assert.equal(p.status.textContent, "Copy not allowed by the browser");
+});
+
+test("falls back to the legacy copy command when the clipboard API is missing", async () => {
+  const p = await loadPage({ noClipboard: true, legacy: true });
+  p.q.fire("keydown", { key: "Enter" });
+  await wait(250);
+  assert.deepEqual(p.legacyCalls, ["copy"]);
+  assert.equal(p.status.textContent, `Copied ${data.shortcuts[0].keys}`);
+});
+
+test("announces failure when both copy routes fail", async () => {
+  const p = await loadPage({ noClipboard: true, legacy: false });
   p.q.fire("keydown", { key: "Enter" });
   await wait(250);
   assert.equal(p.status.textContent, "Copy not allowed by the browser");

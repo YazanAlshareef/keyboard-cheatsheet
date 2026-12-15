@@ -75,7 +75,8 @@ flowchart LR
 - Windows keyboard shortcuts only. Mac and Linux are not covered.
 - They are the defaults. If you rebind keys, the page is wrong for you.
 - 112 shortcuts, a small selection and not a full list.
-- Copy needs a secure context (HTTPS or localhost). The page shows a message if the browser blocks it.
+- Copy uses the clipboard API and falls back to the older copy command. The page shows a message if the browser blocks both.
+- Security headers (strict CSP, no framing, no referrer, nosniff) are set in `vercel.json` and checked by `test/headers.test.mjs`. I loaded the page under that CSP in Chromium and saw no console errors.
 - "Ctrl+Plus" and "Ctrl+Minus" are spelled out so the search box can find them.
 - Checked on 2026-11-10: I compared each shortcut by hand-run page fetches against the official pages below. That is not automated and the pages can change.
 - Live at https://keyboard-cheatsheet.vercel.app (static files on Vercel; `vercel.json` runs the tests as the build).
@@ -94,4 +95,4 @@ Wording notes. `Win+Down` reads "Restore or minimize the window", but the Window
 
 ## Licence
 
-MIT. See `LICENSE`.
+MIT. See `LICENSE`. Windows, Excel, VS Code and Chrome are names of their owners (Microsoft, Google). They are used only to say which program a shortcut belongs to. This project is not affiliated with or endorsed by them.
