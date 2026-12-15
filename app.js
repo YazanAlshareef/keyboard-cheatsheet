@@ -73,11 +73,36 @@ function flashCopied() {
   copiedTimer = setTimeout(() => { if (row.className === "copied") row.className = ""; }, 900);
 }
 
+// Older browsers and non-secure pages have no async clipboard. Fall back to a hidden
+// textarea and the legacy copy command.
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.setAttribute("aria-hidden", "true");
+  ta.className = "sr";
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch {}
+  ta.remove();
+  return ok;
+}
+
+async function writeClipboard(text) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    if (!legacyCopy(text)) throw err;
+  }
+}
+
 async function copy() {
   const s = shown[active];
   if (!s) return;
   try {
-    await navigator.clipboard.writeText(s.keys);
+    await writeClipboard(s.keys);
     announce(`Copied ${s.keys}`);
     flashCopied();
   } catch {
